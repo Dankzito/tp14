@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 Generador de Código QR - PWD 7° 2°</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librería de QR por CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>📱 Generador de Código QR</h1>
+        <p class="subtitle">Creá códigos QR para tus proyectos y compartí en la Expo Técnica</p>
+    </header>
+
+    <main class="container">
+        <div class="qr-generator-box">
+            <div class="input-section">
+                <label for="link">URL de tu proyecto:</label>
+                <input 
+                    type="url" 
+                    id="link" 
+                    placeholder="https://github.com/usuario/proyecto o tu demo en Netlify/Vercel"
+                    aria-describedby="link-help"
+                >
+                <small id="link-help" class="hint">
+                    Pegá el link de tu repositorio GitHub, demo online, PDF, video o portfolio
+                </small>
+            </div>
+
+            <div class="options-section">
+                <div class="option-group">
+                    <label for="color">Color del QR:</label>
+                    <select id="color" aria-label="Seleccionar color del código QR">
+                        <option value="#000000">⚫ Negro (clásico)</option>
+                        <option value="#2e7d32">🟢 Verde</option>
+                        <option value="#1565c0">🔵 Azul</option>
+                        <option value="#c62828">🔴 Rojo</option>
+                        <option value="#7b1fa2">🟣 Morado</option>
+                        <option value="#ef6c00">🟠 Naranja</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label for="size">Tamaño:</label>
+                    <select id="size" aria-label="Seleccionar tamaño del código QR">
+                        <option value="128">128px (pequeño)</option>
+                        <option value="192">192px (mediano)</option>
+                        <option value="256" selected>256px (grande)</option>
+                        <option value="320">320px (extra grande)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="actions-section">
+                <button id="generateBtn" onclick="generateQR()">
+                    🎯 Generar Código QR
+                </button>
+            </div>
+
+            <div id="qrcode" class="qr-display"></div>
+
+            <div class="download-section" id="downloadSection" style="display: none;">
+                <button id="downloadBtn" onclick="downloadQR()">
+                    📥 Descargar QR como PNG
+                </button>
+                <p class="test-hint">
+                    💡 <strong>Tip:</strong> Probá escanearlo con la cámara del celular para verificar que funciona
+                </p>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>💡 Ideas para usar tu QR:</h2>
+            <ul class="ideas-list">
+                <li>🚀 <strong>Proyecto grupal:</strong> Link al repositorio principal</li>
+                <li>👤 <strong>Portfolio personal:</strong> Tu GitHub o portfolio web</li>
+                <li>🎥 <strong>Video demo:</strong> YouTube con explicación del proyecto</li>
+                <li>📄 <strong>Documentación:</strong> Manual de usuario o técnico</li>
+                <li>🌐 <strong>Demo online:</strong> Tu proyecto desplegado en Netlify/Vercel</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>EEST N.º 1 "Eduardo Ader" - PWD 7° 2° B - 2025</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
